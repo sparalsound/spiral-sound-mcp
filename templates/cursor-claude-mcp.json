@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spiral-sound-audio": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=spiral-sound/audiobook-acx-lufs-qc-validator,spiral-sound/ai-voice-tts-cost-estimator"
+    }
+  }
+}

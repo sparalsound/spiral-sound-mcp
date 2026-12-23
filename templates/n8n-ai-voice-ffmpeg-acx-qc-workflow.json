@@ -1,0 +1,83 @@
+{
+  "name": "AI Voice Synthesis + ACX & YouTube LUFS Preflight QC (Spiral Sound)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spiral-sound~ai-voice-tts-cost-estimator/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"language\": \"ko\",\n  \"finishedMinutes\": 120,\n  \"billingCycle\": \"annual\",\n  \"retakeFactor\": 1.35,\n  \"commercialOnly\": true\n}"
+      },
+      "id": "tts-cost-router-2",
+      "name": "1. Route Lowest-Cost Multilingual TTS Plan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/spiral-sound~audiobook-acx-lufs-qc-validator/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"audioUrls\": [\n    \"https://example.com/generated_chapter_01.mp3\"\n  ],\n  \"targetProfile\": \"youtube_14_lufs\"\n}"
+      },
+      "id": "audio-qc-ffmpeg-3",
+      "name": "2. Validate LUFS / ACX & Build Calibrated FFmpeg Command",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "1. Route Lowest-Cost Multilingual TTS Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Route Lowest-Cost Multilingual TTS Plan": {
+      "main": [
+        [
+          {
+            "node": "2. Validate LUFS / ACX & Build Calibrated FFmpeg Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sparalsound/spiral-sound-audio-mcp",
+  "title": "Spiral Sound Audio QC, FFmpeg Loudnorm & 16-Language TTS Cost Router",
+  "description": "Audio loudness (LUFS/ACX), two-pass FFmpeg filter calibration, and 16-language TTS FinOps router.",
+  "version": "1.0.0",
+  "websiteUrl": "https://spiral-sound.com",
+  "repository": {
+    "url": "https://github.com/sparalsound/spiral-sound-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=spiral-sound/audiobook-acx-lufs-qc-validator,spiral-sound/ai-voice-tts-cost-estimator"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": ["audio", "media-processing", "ffmpeg", "tts", "finops", "automation"],
+      "keywords": [
+        "ffmpeg",
+        "loudnorm",
+        "lufs",
+        "true-peak",
+        "acx",
+        "audible",
+        "audiobook",
+        "youtube-shorts",
+        "podcast",
+        "tts",
+        "elevenlabs",
+        "openai-tts",
+        "speechify",
+        "murf-ai",
+        "descript",
+        "n8n"
+      ],
+      "tools": [
+        "spiral-sound/audiobook-acx-lufs-qc-validator",
+        "spiral-sound/ai-voice-tts-cost-estimator"
+      ],
+      "discoveryEndpoints": {
+        "llmsTxt": "https://spiral-sound.com/llms.txt",
+        "mcpCard": "https://spiral-sound.com/.well-known/mcp.json",
+        "a2aAgentCard": "https://spiral-sound.com/.well-known/agent-card.json"
+      }
+    }
+  }
+}
